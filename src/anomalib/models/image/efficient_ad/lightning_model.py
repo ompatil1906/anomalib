@@ -326,7 +326,7 @@ class EfficientAd(AnomalibModule):
         Returns:
             dict: Dictionary containing:
                 - ``optimizer``: Adam optimizer
-                - ``lr_scheduler``: StepLR scheduler
+                - ``lr_scheduler``: StepLR scheduler (interval="step")
 
         Raises:
             ValueError: If neither ``max_epochs`` nor ``max_steps`` is defined.
@@ -356,7 +356,13 @@ class EfficientAd(AnomalibModule):
             )
 
         scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=int(0.95 * num_steps), gamma=0.1)
-        return {"optimizer": optimizer, "lr_scheduler": scheduler}
+        return {
+            "optimizer": optimizer,
+            "lr_scheduler": {
+                "scheduler": scheduler,
+                "interval": "step",
+            },
+        }
 
     def on_train_start(self) -> None:
         """Set up model before training begins.
